@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-showcase">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="/assets/images/logo.svg" alt="StockPilot AI" width="40" height="40" />
+        <div>
+          <div style="font-size:1.2rem;font-weight:700;color:#fff;">StockPilot AI</div>
+          <div style="font-size:0.8rem;color:var(--color-dusty-rose);">Predict smarter. Stock better.</div>
+        </div>
+      </div>
+
+      <div style="max-width:480px;">
+        <h1 style="color:#fff;font-size:2rem;margin-bottom:14px;">Intelligent Inventory &amp; Demand Forecasting</h1>
+        <p style="color:rgba(248,246,243,0.82);font-size:0.95rem;line-height:1.65;">
+          Centralize multi-warehouse stock operations, automate procurement receiving,
+          and anticipate product demand with time-series Machine Learning.
+        </p>
+      </div>
+
+      <div style="font-size:0.8rem;color:rgba(212,166,178,0.75);">
+        Multi-Container SaaS Platform &middot; Flask REST API &middot; MySQL 8.0 &middot; Scikit-learn
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div style="margin-bottom:28px;">
+        <h2 style="font-size:1.35rem;margin-bottom:4px;">Sign in to your workspace</h2>
+        <p class="text-muted" style="font-size:0.86rem;">Enter your credentials to access StockPilot AI.</p>
+      </div>
+
+      <form id="login-form" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="form-group">
+          <label class="form-label" for="username">Username or Email</label>
+          <input class="form-control" id="username" name="username" type="text" placeholder="admin" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="text-danger hidden" style="font-size:0.84rem;"></div>
+        <button type="submit" class="btn btn-primary" id="login-submit" style="height:40px;margin-top:4px;">Sign In</button>
+      </form>
+
+      <div style="margin-top:28px;padding-top:18px;border-top:1px solid var(--border-color);">
+        <div style="font-size:0.75rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;">
+          Quick Demo Accounts
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm demo-fill" data-u="admin" data-p="Admin@StockPilot2026!">Admin</button>
+          <button type="button" class="btn btn-secondary btn-sm demo-fill" data-u="manager" data-p="Manager@StockPilot2026!">Stock Manager</button>
+          <button type="button" class="btn btn-secondary btn-sm demo-fill" data-u="analyst" data-p="Analyst@StockPilot2026!">Analyst</button>
+          <button type="button" class="btn btn-secondary btn-sm demo-fill" data-u="viewer" data-p="Viewer@StockPilot2026!">Viewer</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { apiFetch, setSession, getToken } from "/assets/js/api.js";
+
+    if (getToken()) {
+      window.location.replace("/pages/dashboard.html");
+    }
+
+    document.querySelectorAll(".demo-fill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("username").value = btn.dataset.u;
+        document.getElementById("password").value = btn.dataset.p;
+      });
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("login-error");
+      const btn = document.getElementById("login-submit");
+      errBox.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+
+      try {
+        const res = await apiFetch("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            username: document.getElementById("username").value.trim(),
+            password: document.getElementById("password").value,
+          }),
+        });
+        setSession(res.access_token, res.user);
+        window.location.href = "/pages/dashboard.html";
+      } catch (err) {
+        errBox.textContent = err.message || "Authentication failed";
+        errBox.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

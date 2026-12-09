@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Levels — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Multi-Warehouse Inventory</h1>
+          <p class="page-header-subtitle">Stock balances per SKU and warehouse with quick transactional updates</p>
+        </div>
+        <div class="page-actions">
+          <a href="/pages/movements.html" class="btn btn-secondary">Movement History</a>
+          <button type="button" class="btn btn-primary" id="btn-record-movement" data-requires-manager>
+            <i data-lucide="arrow-left-right"></i> Record Stock Movement
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <input type="search" id="inv-search" class="form-control" style="width:240px;" placeholder="Search SKU or product..." />
+          <select id="inv-warehouse" class="form-control" style="width:200px;"><option value="">All Warehouses</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Warehouse</th>
+                <th class="text-right">On Hand</th>
+                <th class="text-right">Reserved</th>
+                <th class="text-right">Available</th>
+                <th class="text-right">Stock Value</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="inventory-pagination"></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Platform Settings &amp; Profile</h1>
+          <p class="page-header-subtitle">Configure currency, replenishment horizon, and inspect your active session</p>
+        </div>
+      </div>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">System Configuration</span></div>
+          <div class="card-body">
+            <form id="settings-form" class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Display Currency</label>
+                <select class="form-control" name="currency" id="set-currency">
+                  <option value="MAD">MAD (Moroccan Dirham)</option>
+                  <option value="EUR">EUR (Euro)</option>
+                  <option value="USD">USD (US Dollar)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default Forecast Horizon (Days)</label>
+                <select class="form-control" name="default_forecast_horizon" id="set-horizon">
+                  <option value="7">7 Days</option>
+                  <option value="14">14 Days</option>
+                  <option value="30">30 Days</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Replenishment Coverage Target (Days)</label>
+                <input type="number" class="form-control" name="replenishment_coverage_days" id="set-coverage" min="7" max="120" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Low Stock Alerts</label>
+                <select class="form-control" name="low_stock_alert_enabled" id="set-alerts">
+                  <option value="true">Enabled</option>
+                  <option value="false">Disabled</option>
+                </select>
+              </div>
+              <div class="form-group full" id="settings-save-wrap">
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">My Profile &amp; API Access</span></div>
+          <div class="card-body" id="profile-summary"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/settings.js"></script>
+</body>
+</html>

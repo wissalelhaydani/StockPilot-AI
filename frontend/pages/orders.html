@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purchase Orders — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Purchase Orders</h1>
+          <p class="page-header-subtitle">Create multi-line supplier orders, track statuses, and receive goods into stock</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary" id="btn-new-po" data-requires-manager>
+            <i data-lucide="plus"></i> Create Purchase Order
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <input type="search" id="po-search" class="form-control" style="width:200px;" placeholder="Search PO number..." />
+          <select id="po-status" class="form-control" style="width:180px;">
+            <option value="">All Statuses</option>
+            <option value="DRAFT">Draft</option>
+            <option value="PENDING">Pending</option>
+            <option value="APPROVED">Approved</option>
+            <option value="ORDERED">Ordered</option>
+            <option value="PARTIALLY_RECEIVED">Partially Received</option>
+            <option value="RECEIVED">Received</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PO Number</th>
+                <th>Supplier</th>
+                <th>Destination</th>
+                <th>Order Date</th>
+                <th>Expected Delivery</th>
+                <th class="text-right">Total Amount</th>
+                <th>Status</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="orders-pagination"></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/orders.js"></script>
+</body>
+</html>

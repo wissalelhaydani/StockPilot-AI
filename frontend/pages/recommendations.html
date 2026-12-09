@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Replenishment Advisor — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>AI Replenishment Advisor</h1>
+          <p class="page-header-subtitle">Dynamic reorder points, days-of-stock risk scoring, and one-click PO draft generation</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary" id="btn-recompute-recs">
+            <i data-lucide="refresh-cw"></i> Recompute Recommendations
+          </button>
+        </div>
+      </div>
+
+      <section class="kpi-grid" id="rec-kpis"></section>
+
+      <div class="card">
+        <div class="filter-bar">
+          <select id="rec-urgency" class="form-control" style="width:170px;">
+            <option value="">All Urgencies</option>
+            <option value="CRITICAL">Critical</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+          <select id="rec-warehouse" class="form-control" style="width:200px;"><option value="">Global (All Warehouses)</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th class="text-right">Stock / Incoming</th>
+                <th class="text-right">Avg Daily</th>
+                <th class="text-right">Reorder Pt</th>
+                <th class="text-right">Days Left</th>
+                <th class="text-right">Rec. Qty</th>
+                <th>Urgency / Risk</th>
+                <th>Explanation</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="rec-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/recommendations.js"></script>
+</body>
+</html>

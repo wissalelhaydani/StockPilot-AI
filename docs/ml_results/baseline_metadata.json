@@ -1,0 +1,101 @@
+{
+  "model_name": "GradientBoostingRegressor",
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-08T23:21:28.098724+00:00",
+  "training_period": {
+    "start_date": "2025-07-16",
+    "end_date": "2026-12-08",
+    "train_rows": 56902,
+    "validation_rows": 12320,
+    "test_rows": 12320
+  },
+  "features": [
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "day_of_month",
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_30",
+    "rolling_mean_7",
+    "rolling_mean_14",
+    "rolling_mean_30",
+    "rolling_std_7",
+    "rolling_std_14"
+  ],
+  "metrics": {
+    "mae": 1.9704,
+    "rmse": 3.0467,
+    "wape": 29.8457,
+    "r2": 0.854
+  },
+  "validation_metrics": {
+    "mae": 1.8656,
+    "rmse": 2.8395,
+    "wape": 27.9574,
+    "r2": 0.8798
+  },
+  "model_comparison": {
+    "SeasonalNaive_Lag7": {
+      "validation": {
+        "mae": 2.4878,
+        "rmse": 3.8653,
+        "wape": 37.2823,
+        "r2": 0.7773
+      },
+      "test": {
+        "mae": 2.6115,
+        "rmse": 4.0851,
+        "wape": 39.5566,
+        "r2": 0.7375
+      }
+    },
+    "MovingAverage_14D": {
+      "validation": {
+        "mae": 2.4713,
+        "rmse": 3.889,
+        "wape": 37.0356,
+        "r2": 0.7746
+      },
+      "test": {
+        "mae": 2.539,
+        "rmse": 3.9762,
+        "wape": 38.4586,
+        "r2": 0.7513
+      }
+    },
+    "RandomForestRegressor": {
+      "validation": {
+        "mae": 1.8711,
+        "rmse": 2.8566,
+        "wape": 28.0404,
+        "r2": 0.8784
+      },
+      "test": {
+        "mae": 1.9861,
+        "rmse": 3.0859,
+        "wape": 30.0836,
+        "r2": 0.8502
+      }
+    },
+    "GradientBoostingRegressor": {
+      "validation": {
+        "mae": 1.8656,
+        "rmse": 2.8395,
+        "wape": 27.9574,
+        "r2": 0.8798
+      },
+      "test": {
+        "mae": 1.9704,
+        "rmse": 3.0467,
+        "wape": 29.8457,
+        "r2": 0.854
+      }
+    }
+  },
+  "dataset_info": {
+    "total_daily_rows": 81542,
+    "unique_products": 160
+  }
+}

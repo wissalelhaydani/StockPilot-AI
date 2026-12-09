@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Business Analytics &amp; ABC Classification</h1>
+          <p class="page-header-subtitle">Consumption value Pareto (ABC), supplier performance, and ML model benchmarks</p>
+        </div>
+        <div class="page-actions">
+          <select id="an-period" class="form-control" style="width:140px;">
+            <option value="30">Last 30 days</option>
+            <option value="90" selected>Last 90 days</option>
+            <option value="180">Last 180 days</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">ABC Consumption Value Breakdown</span></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-abc"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Inventory Health Distribution</span></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-health"></canvas></div></div>
+        </div>
+      </section>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header"><span class="card-title">ML Model Benchmark Comparison</span></div>
+        <div class="card-body" id="ml-benchmark-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">ABC Inventory Analysis (Top 40 SKUs by Consumption Value)</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th class="text-right">Units Consumed</th>
+                <th class="text-right">Consumption Value</th>
+                <th class="text-right">Share %</th>
+                <th class="text-right">Cumulative %</th>
+                <th>Class</th>
+              </tr>
+            </thead>
+            <tbody id="abc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/analytics.js"></script>
+</body>
+</html>

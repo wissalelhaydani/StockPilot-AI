@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products Catalog — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Products &amp; Categories</h1>
+          <p class="page-header-subtitle">Manage SKU catalog, thresholds, pricing, and bulk CSV operations</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" id="btn-manage-categories" data-requires-manager>Categories</button>
+          <button type="button" class="btn btn-secondary" id="btn-import-csv" data-requires-manager>Import CSV</button>
+          <button type="button" class="btn btn-secondary" id="btn-export-csv">Export CSV</button>
+          <button type="button" class="btn btn-primary" id="btn-new-product" data-requires-manager>
+            <i data-lucide="plus"></i> Add Product
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <input type="search" id="prod-search" class="form-control" style="width:220px;" placeholder="Search SKU or name..." />
+          <select id="prod-category" class="form-control" style="width:170px;"><option value="">All Categories</option></select>
+          <select id="prod-supplier" class="form-control" style="width:180px;"><option value="">All Suppliers</option></select>
+          <select id="prod-health" class="form-control" style="width:150px;">
+            <option value="">All Stock Health</option>
+            <option value="NORMAL">Normal</option>
+            <option value="LOW_STOCK">Low Stock</option>
+            <option value="OUT_OF_STOCK">Out of Stock</option>
+            <option value="OVERSTOCK">Overstock</option>
+          </select>
+          <select id="prod-status" class="form-control" style="width:130px;">
+            <option value="ACTIVE">Active</option>
+            <option value="ARCHIVED">Archived</option>
+            <option value="">All Status</option>
+          </select>
+          <select id="prod-sort" class="form-control" style="width:160px;">
+            <option value="id:desc">Newest First</option>
+            <option value="sku:asc">SKU (A-Z)</option>
+            <option value="name:asc">Name (A-Z)</option>
+            <option value="purchase_price:desc">Highest Cost</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Supplier</th>
+                <th class="text-right">Cost</th>
+                <th class="text-right">Price</th>
+                <th class="text-right">Stock</th>
+                <th class="text-right">Min / Safety</th>
+                <th>Health</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="products-pagination"></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/products.js"></script>
+</body>
+</html>

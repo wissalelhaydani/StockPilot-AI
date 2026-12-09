@@ -1,0 +1,88 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: stockpilot-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-stockpilot_db}
+      MYSQL_USER: ${DB_USER:-stockpilot_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-stockpilot_dev_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-stockpilot_root_pass}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - stockpilot-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: stockpilot-backend:1.0.0
+    container_name: stockpilot-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FLASK_ENV: ${FLASK_ENV:-production}
+      FLASK_DEBUG: ${FLASK_DEBUG:-0}
+      SECRET_KEY: ${SECRET_KEY:-stockpilot-dev-secret-key-change-in-prod}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-stockpilot-jwt-secret-key-change-in-prod}
+      JWT_ACCESS_TOKEN_EXPIRES_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRES_MINUTES:-480}
+      APP_CURRENCY: ${APP_CURRENCY:-MAD}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-stockpilot_db}
+      DB_USER: ${DB_USER:-stockpilot_app}
+      DB_PASSWORD: ${DB_PASSWORD:-stockpilot_dev_pass}
+      ML_ARTIFACT_DIR: ${ML_ARTIFACT_DIR:-/app/ml/artifacts}
+      ML_DEFAULT_HORIZON_DAYS: ${ML_DEFAULT_HORIZON_DAYS:-14}
+      ML_MIN_HISTORY_DAYS: ${ML_MIN_HISTORY_DAYS:-30}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/ready', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - stockpilot-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: stockpilot-frontend:1.0.0
+    container_name: stockpilot-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/nginx-health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - stockpilot-network
+
+volumes:
+  mysql-data:
+    name: mysql-data
+
+networks:
+  stockpilot-network:
+    name: stockpilot-network
+    driver: bridge

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Dashboard — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Executive Dashboard</h1>
+          <p class="page-header-subtitle">Real-time operational inventory KPIs, demand dynamics, and supply alerts</p>
+        </div>
+        <div class="page-actions">
+          <select id="filter-period" class="form-control" style="width:130px;">
+            <option value="14">Last 14 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="60">Last 60 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+          <select id="filter-category" class="form-control" style="width:170px;">
+            <option value="">All Categories</option>
+          </select>
+          <select id="filter-warehouse" class="form-control" style="width:180px;">
+            <option value="">All Warehouses</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="kpi-grid" id="kpi-grid"></section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Inbound vs Outbound Stock Movements</span></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-movements"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Inventory Value by Category</span></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-categories"></canvas></div></div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Top Demanded Products</span></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-top-products"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Inventory Value Evolution</span></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-value-trend"></canvas></div></div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <span class="card-title">Actual vs Forecasted Demand</span>
+          <a href="/pages/forecasting.html" class="btn btn-secondary btn-sm">Open Forecasting</a>
+        </div>
+        <div class="card-body"><div class="chart-box"><canvas id="chart-actual-forecast"></canvas></div></div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent Active Alerts</span>
+            <a href="/pages/alerts.html" class="btn btn-ghost btn-sm">View all</a>
+          </div>
+          <div class="card-body" id="recent-alerts-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Recent System Activity</span></div>
+          <div class="card-body" id="recent-activity-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alerts Center — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Alerts &amp; Notification Center</h1>
+          <p class="page-header-subtitle">Deduplicated stockout, threshold, predicted risk, and delayed PO notifications</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" id="btn-scan-alerts">Scan Delayed POs</button>
+          <button type="button" class="btn btn-primary" id="btn-read-all">Mark All as Read</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <select id="al-severity" class="form-control" style="width:160px;">
+            <option value="">All Severities</option>
+            <option value="CRITICAL">Critical</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+          <select id="al-type" class="form-control" style="width:190px;">
+            <option value="">All Types</option>
+            <option value="OUT_OF_STOCK">Out of Stock</option>
+            <option value="LOW_STOCK">Low Stock</option>
+            <option value="OVERSTOCK">Overstock</option>
+            <option value="PREDICTED_STOCKOUT">Predicted Stockout</option>
+            <option value="DELAYED_PO">Delayed PO</option>
+          </select>
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;">
+            <input type="checkbox" id="al-resolved" /> Include Resolved
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Type</th>
+                <th>Title &amp; Message</th>
+                <th>Created</th>
+                <th>Status</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="alerts-pagination"></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/alerts.js"></script>
+</body>
+</html>

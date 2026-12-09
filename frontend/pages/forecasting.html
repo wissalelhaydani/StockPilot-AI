@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demand Forecasting — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>ML Demand Forecasting</h1>
+          <p class="page-header-subtitle">Recursive multi-day demand predictions powered by trained time-series models</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-body">
+          <form id="forecast-form" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+            <div class="form-group" style="flex:2;min-width:240px;">
+              <label class="form-label">Product</label>
+              <select id="fc-product" class="form-control" required></select>
+            </div>
+            <div class="form-group" style="flex:1;min-width:180px;">
+              <label class="form-label">Warehouse Scope</label>
+              <select id="fc-warehouse" class="form-control"><option value="">All Warehouses (Global)</option></select>
+            </div>
+            <div class="form-group" style="width:150px;">
+              <label class="form-label">Horizon</label>
+              <select id="fc-horizon" class="form-control">
+                <option value="7">7 Days</option>
+                <option value="14" selected>14 Days</option>
+                <option value="30">30 Days</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-run-forecast">
+              <i data-lucide="sparkles"></i> Generate Forecast
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <section class="kpi-grid" id="fc-kpis"></section>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <span class="card-title">Historical Demand &amp; Forecast Trajectory</span>
+          <span id="fc-model-badge" class="badge badge-plum">Select a product to forecast</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-box" style="height:340px;"><canvas id="chart-forecast"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Daily Forecast Breakdown</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th class="text-right">Predicted Units</th>
+                <th class="text-right">Lower Bound</th>
+                <th class="text-right">Upper Bound</th>
+                <th>Model</th>
+              </tr>
+            </thead>
+            <tbody id="fc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/forecasting.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Exports — StockPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Reports &amp; Data Exports</h1>
+          <p class="page-header-subtitle">Download structured CSV and executive PDF reports generated directly from MySQL</p>
+        </div>
+      </div>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Inventory Valuation Report</span></div>
+          <div class="card-body">
+            <p class="text-muted" style="margin-bottom:14px;">Full warehouse-level stock quantities, reserved units, unit costs, and total valuation.</p>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-primary btn-export" data-type="inventory" data-fmt="csv">Export CSV</button>
+              <button type="button" class="btn btn-secondary btn-export" data-type="inventory" data-fmt="pdf">Export PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">ABC Consumption Analysis (90 Days)</span></div>
+          <div class="card-body">
+            <p class="text-muted" style="margin-bottom:14px;">Pareto classification (Class A/B/C) ranked by historical sales &amp; consumption value.</p>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-primary btn-export" data-type="abc" data-fmt="csv">Export CSV</button>
+              <button type="button" class="btn btn-secondary btn-export" data-type="abc" data-fmt="pdf">Export PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Supplier Performance Report</span></div>
+          <div class="card-body">
+            <p class="text-muted" style="margin-bottom:14px;">Vendor spend, order volumes, lead times, and on-time delivery metrics.</p>
+            <button type="button" class="btn btn-primary btn-export" data-type="suppliers" data-fmt="csv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Purchase Orders Ledger</span></div>
+          <div class="card-body">
+            <p class="text-muted" style="margin-bottom:14px;">Complete procurement history, statuses, expected dates, and order totals.</p>
+            <button type="button" class="btn btn-primary btn-export" data-type="purchase_orders" data-fmt="csv">Export CSV</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/reports.js"></script>
+</body>
+</html>
